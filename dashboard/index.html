@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar v2 — pre-token launch radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="logo">TR2</div>
+    <div>
+      <h1>Token Radar <span class="v">v2</span></h1>
+      <p class="sub">Pre-token protocols ranked by implied launch value · sealed snapshot <span id="asof"></span></p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="method card">
+  <h2>How the implied value is built</h2>
+  <p class="mono">implied = TVL × readiness · readiness = base × momentum × age × spread × class</p>
+  <div class="legend">
+    <span><b>base</b> 0.30 watchlist / 0.16 early</span>
+    <span><b>momentum</b> 1 + clamp(7d, −60..150)% × 0.60</span>
+    <span><b>age</b> 180–730d sweet spot ×1.18, stale ×0.82</span>
+    <span><b>spread</b> +2% per chain (max 8)</span>
+    <span><b>class</b> money-legos ×1.10, wrapped/staked ×0.88</span>
+  </div>
+  <p class="note">Every row's full breakdown is in its detail panel. The board separates protocols that record no token from ones already trading (Live view). All figures come from the sealed snapshot only — no hardcoded names, fully deterministic.</p>
+</section>
+
+<section class="controls card">
+  <input id="q" type="search" placeholder="Search name, slug, category or chain…">
+  <select id="cat"><option value="">All categories</option></select>
+  <select id="chain"><option value="">All chains</option></select>
+  <label class="chk"><input type="checkbox" id="wl"> Watchlist only</label>
+  <span class="count" id="count"></span>
+</section>
+
+<main>
+  <div class="table card" id="board">
+    <table>
+      <thead>
+        <tr>
+          <th data-k="rank" class="num">#</th>
+          <th data-k="name">Protocol</th>
+          <th data-k="category">Category</th>
+          <th data-k="tvl_usd" class="num">TVL</th>
+          <th data-k="change_7d" class="num">7d</th>
+          <th data-k="age_days" class="num">Age</th>
+          <th data-k="readiness" class="num">Readiness</th>
+          <th data-k="implied_value_usd" class="num">Implied value</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <aside class="drawer card" id="drawer" hidden>
+    <button class="close" id="close">×</button>
+    <div id="detail"></div>
+  </aside>
+</main>
+
+<section class="card" id="liveCard">
+  <h2>Live tokens — already trading (set aside)</h2>
+  <p class="note">These record a token today; the market already prices them, so the radar tracks them but never ranks them against pre-token launches.</p>
+  <div class="livegrid" id="live"></div>
+</section>
+
+<footer class="foot">
+  <p>Token Radar v2 · deterministic run over the sealed DefiLlama snapshot · implied value is this model's own claim, not a forecast of whether a token comes.</p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
